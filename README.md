@@ -6,7 +6,7 @@ Colony Labs is MotherSphere and whyKusanagi, two independent security researcher
 
 The advisories cover the NIKKE PC launcher for Windows by Level Infinite (Proxima Beta). MotherSphere reported A1 on 2026-11-10, in an addendum to whyKusanagi's report of 2026-11-08. Both went to Level Infinite and Tencent Security Response Center, with copies to national CERTs. The advisory for A1, 2026-009, was published on 2026-12-08, the disclosure date set in the addendum. whyKusanagi publishes his own findings (F1 to F11) in his disclosure of 2026-12-08. Their pages will be added here after that disclosure.
 
-The latest launcher build we re-tested is 0.0.6.904, released on 2026-11-26. Build 0.0.6.905 of 2026-12-07 has the same launcher files with a new version number, so the status below also applies to it. Pages for findings without a fix give the status and protective steps only. Their technical details stay withheld until Level Infinite ships a fix and a re-test confirms it. See [DISCLOSURE.md](DISCLOSURE.md) for the policy.
+The latest launcher build we re-tested is 0.0.6.904, released on 2026-11-26. Build 0.0.6.905, installed on a player PC on 2026-11-28, has the same launcher files with a new version number, so the status below also applies to it. Pages for findings without a fix give the status and protective steps only. Their technical details stay withheld until Level Infinite ships a fix and a re-test confirms it. See [DISCLOSURE.md](DISCLOSURE.md) for the policy.
 
 The severity column shows the CVSS 4.0 score from the page, for the builds named in parentheses.
 
