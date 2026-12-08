@@ -4,7 +4,7 @@ Colony Labs is MotherSphere and whyKusanagi, two independent security researcher
 
 ## Scope
 
-The advisories cover the NIKKE PC launcher for Windows by Level Infinite (Proxima Beta). MotherSphere reported A1 on 2026-11-10, in an addendum to whyKusanagi's report of 2026-11-08. Both went to Level Infinite and Tencent Security Response Center, with copies to national CERTs. The advisory for A1, 2026-009, was published on 2026-12-08, the disclosure date set in the addendum. whyKusanagi publishes his own findings (F1 to F11) in his disclosure of 2026-12-08. Their pages will be added here after that disclosure.
+The advisories cover the NIKKE PC launcher for Windows by Level Infinite (Proxima Beta). MotherSphere reported A1 on 2026-11-10, in an addendum to whyKusanagi's report of 2026-11-08. Both went to Level Infinite and Tencent Security Response Center, with copies to national CERTs. The advisory for A1, 2026-009, was published on 2026-12-08, the disclosure date set in the addendum. whyKusanagi's own findings (F1 to F11) are published in [the disclosure of 2026-12-08](https://yap.whykusanagi.xyz/p/2026-12-08-nikke-launcher-disclosure); their pages are 2026-001 to 2026-008 and 2026-010.
 
 The latest launcher build we re-tested is 0.0.6.904, released on 2026-11-26. Build 0.0.6.905, installed on a player PC on 2026-11-28, has the same launcher files with a new version number, so the status below also applies to it. Pages for findings without a fix give the status and protective steps only. Their technical details stay withheld until Level Infinite ships a fix and a re-test confirms it. See [DISCLOSURE.md](DISCLOSURE.md) for the policy.
 
@@ -12,7 +12,16 @@ The severity column shows the CVSS 4.0 score from the page, for the builds named
 
 | ID | Title | Reporter | Severity (CVSS 4.0) | Status on 0.0.6.904 and 0.0.6.905 | CVE |
 |---|---|---|---|---|---|
+| [2026-001](advisories/2026-001.md) | Launcher network library accepted invalid TLS certificates | whyKusanagi (F1) | 6.3 Medium | Fixed since 0.0.6.858 (global launcher; HMT and Google Play Games builds not checked) | requested from SingCERT, not assigned |
+| [2026-002](advisories/2026-002.md) | Update check follows redirects to other hosts | whyKusanagi (F8) | Not scored | Open | requested from SingCERT, not assigned |
+| [2026-003](advisories/2026-003.md) | NIKKE PC launcher runs downloaded code without an integrity check | whyKusanagi (F2, F9) | 9.0 Critical (builds in use during the incident) | Contained, not fixed | requested from SingCERT, not assigned |
+| [2026-004](advisories/2026-004.md) | Web content in the launcher can make it download files from other servers | whyKusanagi (F3) | 9.0 Critical (builds in use during the incident) | Contained, not fixed | requested from SingCERT, not assigned |
+| [2026-005](advisories/2026-005.md) | Embedded browser built on Chromium 94 from 2021 | whyKusanagi (F4) | 9.0 Critical (0.0.6.841, in a chain with 2026-006) | Partly fixed: launcher fixed, game client still on Chromium 94 | not requested |
+| [2026-006](advisories/2026-006.md) | Launcher browser ran without a sandbox, and its network service still does | whyKusanagi (F5) | 9.0 Critical (0.0.6.841, in a chain with 2026-005; not scored on its own) | Partly fixed: renderers sandboxed, network service not | not requested |
+| [2026-007](advisories/2026-007.md) | NIKKE PC launcher runs as administrator | whyKusanagi (F6) | Not scored on its own | Open | not requested |
+| [2026-008](advisories/2026-008.md) | NIKKE install folder writable by standard users | whyKusanagi (F7) | 4.8 Medium | Open (re-tested on 0.0.6.905, 2026-12-07) | requested from SingCERT, not assigned |
 | [2026-009](advisories/2026-009.md) | NIKKE launcher JavaScript bridge exposes native launcher functions to web page scripts | MotherSphere (A1) | 9.0 Critical (builds in use during the incident) | Partly fixed, no fixed version | requested from SingCERT, not assigned |
+| [2026-010](advisories/2026-010.md) | No known integrity check on the launcher's interface scripts | whyKusanagi (F10, F11) | Not scored | Open, not re-tested on 0.0.6.904 | not requested |
 
 ## If you play NIKKE on PC
 
