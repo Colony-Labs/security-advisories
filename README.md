@@ -2,11 +2,11 @@
 
 Colony Labs is MotherSphere and whyKusanagi, two independent security researchers. This repository holds the advisories we publish after we have reported a flaw to the vendor.
 
-We audited the NIKKE PC launcher together: each advisory below was reported by one of us and confirmed, in full or in part, by the other, as its page states.
+We audited the NIKKE PC launcher together: each advisory from 2026-001 to 2026-010 was reported by one of us and confirmed, in full or in part, by the other, as its page states. whyKusanagi has not reviewed 2026-012 or 2026-013.
 
 ## Scope
 
-The advisories cover the NIKKE PC launcher for Windows by Level Infinite (Proxima Beta). MotherSphere reported A1 on 2026-11-10, in an addendum to whyKusanagi's report of 2026-11-08. Both went to Level Infinite and Tencent Security Response Center, with copies to national CERTs. The advisory for A1, 2026-009, was published on 2026-12-08, the disclosure date set in the addendum. whyKusanagi's own findings (F1 to F11) are published in [the disclosure of 2026-12-08](https://yap.whykusanagi.xyz/p/2026-12-08-nikke-launcher-disclosure); their pages are 2026-001 to 2026-008 and 2026-010.
+The advisories cover the NIKKE PC launcher for Windows by Level Infinite (Proxima Beta). MotherSphere reported A1 on 2026-11-10, in an addendum to whyKusanagi's report of 2026-11-08. Both went to Level Infinite and Tencent Security Response Center, with copies to national CERTs. The advisory for A1, 2026-009, was published on 2026-12-08, the disclosure date set in the addendum. whyKusanagi's own findings (F1 to F11) are published in [the disclosure of 2026-12-08](https://yap.whykusanagi.xyz/p/2026-12-08-nikke-launcher-disclosure); their pages are 2026-001 to 2026-008 and 2026-010. MotherSphere reported two more findings, 2026-012 and 2026-013, on 2026-11-14, to the same recipients. Their pages were published on 2026-12-14, the disclosure date set in that report.
 
 The latest launcher build we re-tested is 0.0.6.904, released on 2026-11-26. Build 0.0.6.905, installed on a player PC on 2026-11-28, has the same launcher files with a new version number, so the status below also applies to it. Pages for findings without a fix give the status and protective steps only. Their technical details stay withheld until Level Infinite ships a fix and a re-test confirms it. See [DISCLOSURE.md](DISCLOSURE.md) for the policy.
 
@@ -24,12 +24,14 @@ The severity column shows the CVSS 4.0 score from the page, for the builds named
 | [2026-008](advisories/2026-008.md) | NIKKE install folder writable by standard users | whyKusanagi (F7), confirmed by MotherSphere | 4.8 Medium | Open (re-tested on 0.0.6.905, 2026-12-07) | requested from SingCERT, not assigned |
 | [2026-009](advisories/2026-009.md) | NIKKE launcher JavaScript bridge exposes native launcher functions to web page scripts | MotherSphere (A1), confirmed by whyKusanagi | 9.0 Critical (builds in use during the incident) | Partly fixed, no fixed version | requested from SingCERT, not assigned |
 | [2026-010](advisories/2026-010.md) | No known integrity check on the launcher's interface scripts | whyKusanagi (F10, F11), confirmed in part by MotherSphere | Not scored | Open, not re-tested on 0.0.6.904 | not requested |
+| [2026-012](advisories/2026-012.md) | Launcher download program accepted invalid TLS certificates, partly fixed in 0.0.6.904 | MotherSphere, not reviewed by whyKusanagi | 6.3 Medium (0.0.6.858) | Partly fixed, no fixed version | requested from SingCERT, not assigned |
+| [2026-013](advisories/2026-013.md) | Launcher crash reporter accepted invalid TLS certificates | MotherSphere, not reviewed by whyKusanagi | 6.3 Medium (0.0.6.858) | Fixed in 0.0.6.904, according to MotherSphere's re-test under Wine; Level Infinite has not confirmed the fix | requested from SingCERT, not assigned |
 
 ## If you play NIKKE on PC
 
 1. If you opened the launcher between 2026-09-27 and 2026-11-04, or later without deleting its cache, check your PC for the attacker's remote-control program (the "agent") before you open the launcher again. [NIKKE Launcher Check](https://github.com/MotherSphere/NIKKE-Launcher-Check) does this on Windows, Linux and macOS and only reads files. If the agent ran, follow "If you are infected" in the [incident write-up](https://gist.github.com/MotherSphere/d6c049a09ba8ac3085c51ee9df24a4e5#if-you-are-infected).
 2. Then delete the launcher cache, `%APPDATA%\nikke_launcher\tbs_cache` (`nikke_launcher_hmt` for the HMT launcher, `nikke_launcher_google` for the Google Play Games build). It can still hold the modified files from the incident.
-3. Let the launcher update itself when it starts. 0.0.6.904 fixes part of [2026-009](advisories/2026-009.md), and no build fixes all of it.
+3. Start the launcher on a network you trust, not on public Wi-Fi, and let it update itself ([2026-012](advisories/2026-012.md)). 0.0.6.904 fixes part of [2026-009](advisories/2026-009.md), and no build fixes all of it. Install, update and repair the game on a network you trust too.
 4. Keep User Account Control on, and close the launcher when you are not playing. In the incident, the agent took commands only while the launcher was open.
 5. On Windows, you can block the launcher's built-in browser, `tbs_browser.exe`, in the firewall. The steps and their limits are on [2026-009](advisories/2026-009.md).
 6. Get the launcher only from Level Infinite's official site. Do not run fix tools or commands that other people post.
